@@ -1,0 +1,10 @@
+package com.arturoller.ghproxy.mapper;
+
+import com.arturoller.ghproxy.dto.GithubRepoDto;
+import com.arturoller.ghproxy.dto.GithubRepoResponse;
+import org.mapstruct.Mapper;
+
+@Mapper(componentModel = "spring")
+public interface GithubRepoMapper {
+    GithubRepoDto toDto(GithubRepoResponse repo);
+}
