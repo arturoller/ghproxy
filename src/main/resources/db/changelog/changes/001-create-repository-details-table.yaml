@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-repository-details-table
+      author: artur
+      changes:
+        - createTable:
+            tableName: repository_details
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: full_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+                    unique: ture
+              - column:
+                  name: description
+                  type: VARCHAR(255)
+              - column:
+                  name: clone_url
+                  type: VARCHAR(255)
+              - column:
+                  name: stars
+                  type: INT
+              - column:
+                  name: created_at
+                  type: VARCHAR(50)
