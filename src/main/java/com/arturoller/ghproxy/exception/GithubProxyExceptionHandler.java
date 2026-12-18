@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @Slf4j
 @RestControllerAdvice
-public class GhProxyExceptionHandler {
-    @ExceptionHandler(GhProxyException.class)
-    public ResponseEntity<ErrorMessageDto> handleGhProxy(GhProxyException e) {
+public class GithubProxyExceptionHandler {
+    @ExceptionHandler(GithubProxyException.class)
+    public ResponseEntity<ErrorMessageDto> handleGhProxy(GithubProxyException e) {
         log.info("{} -> {}: {}", e.getClass().getSimpleName(), e.getStatus(), e.getMessage());
         return error(e.getStatus(), e.getMessage());
     }

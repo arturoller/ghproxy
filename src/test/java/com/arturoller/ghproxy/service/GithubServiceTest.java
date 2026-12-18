@@ -3,7 +3,7 @@ package com.arturoller.ghproxy.service;
 import com.arturoller.ghproxy.dto.GithubRepoDto;
 import com.arturoller.ghproxy.dto.GithubRepoResponse;
 import com.arturoller.ghproxy.mapper.GithubRepoMapper;
-import com.arturoller.ghproxy.repository.GithubRepository;
+import com.arturoller.ghproxy.client.GithubClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
@@ -12,19 +12,19 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class GithubServiceTest {
-    private GithubRepository githubRepository;
+    private GithubClient githubClient;
     private GithubService githubService;
 
     @BeforeEach
     void setup() {
-        githubRepository = mock(GithubRepository.class);
-        githubService = new GithubService(githubRepository, Mappers.getMapper(GithubRepoMapper.class));
+        githubClient = mock(GithubClient.class);
+        githubService = new GithubService(githubClient, Mappers.getMapper(GithubRepoMapper.class));
     }
 
     @Test
     void getRepo_RepositoryExists_ReturnsGithubRepoDto() {
         // given
-        when(githubRepository.getRepo("octocat", "Hello-World")).thenReturn(new GithubRepoResponse(
+        when(githubClient.getRepo("octocat", "Hello-World")).thenReturn(new GithubRepoResponse(
                 "octocat/Hello-World", "My first repository", "https://github.com/octocat/Hello-World.git",
                 42, "2011-01-26T19:01:12Z"));
 

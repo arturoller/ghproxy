@@ -4,9 +4,9 @@ import com.arturoller.ghproxy.dto.GithubRepoDto;
 import com.arturoller.ghproxy.dto.GithubRepoResponse;
 import com.arturoller.ghproxy.exception.RepositoryAlreadySavedException;
 import com.arturoller.ghproxy.exception.RepositoryNotFoundException;
-import com.arturoller.ghproxy.mapper.LocalGithubMapper;
+import com.arturoller.ghproxy.mapper.LocalGithubRepoMapper;
 import com.arturoller.ghproxy.model.RepositoryDetails;
-import com.arturoller.ghproxy.repository.GithubRepository;
+import com.arturoller.ghproxy.client.GithubClient;
 import com.arturoller.ghproxy.repository.LocalGithubRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,23 +19,23 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class LocalGithubServiceTest {
-    private GithubRepository githubRepository;
+    private GithubClient githubClient;
     private LocalGithubRepository localGithubRepository;
     private LocalGithubService localGithubService;
 
     @BeforeEach
     void setup() {
-        githubRepository = mock(GithubRepository.class);
+        githubClient = mock(GithubClient.class);
         localGithubRepository = mock(LocalGithubRepository.class);
-        localGithubService = new LocalGithubService(githubRepository, localGithubRepository,
-                Mappers.getMapper(LocalGithubMapper.class));
+        localGithubService = new LocalGithubService(githubClient, localGithubRepository,
+                Mappers.getMapper(LocalGithubRepoMapper.class));
     }
 
     @Test
     void save_RepositoryNotSaved_FetchesFromGithubAndSaves() {
         // given
         when(localGithubRepository.existsByFullNameIgnoreCase("octocat/Hello-World")).thenReturn(false);
-        when(githubRepository.getRepo("octocat", "Hello-World")).thenReturn(githubResponse());
+        when(githubClient.getRepo("octocat", "Hello-World")).thenReturn(githubResponse());
         when(localGithubRepository.save(any(RepositoryDetails.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // when
@@ -63,7 +63,7 @@ class LocalGithubServiceTest {
 
         // then
         assertEquals(HttpStatus.CONFLICT, exception.getStatus());
-        verify(githubRepository, never()).getRepo(any(), any());
+        verify(githubClient, never()).getRepo(any(), any());
         verify(localGithubRepository, never()).save(any());
     }
 
