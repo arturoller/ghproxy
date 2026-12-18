@@ -5,9 +5,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
-@EnableFeignClients(basePackages = "com.arturoller.ghproxy.repository")
-public class GhProxyApplication {
+@EnableFeignClients
+public class GithubProxyApplication {
     public static void main(String[] args) {
-        SpringApplication.run(GhProxyApplication.class, args);
+        SpringApplication.run(GithubProxyApplication.class, args);
     }
 }
