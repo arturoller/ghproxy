@@ -17,7 +17,7 @@ databaseChangeLog:
                   name: full_name
                   type: VARCHAR(255)
                   constraints:
-                    nullable: true
+                    nullable: false
                     unique: true
               - column:
                   name: description
